@@ -6,7 +6,7 @@ import axios from 'axios';
 import { FileText, Upload, CheckCircle2, AlertCircle, Image as ImageIcon, Truck } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
+const API = import.meta.env.VITE_API_BASE_URL || (import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000');
 const FALLBACK = 'https://placehold.co/400x300/1e40af/ffffff?text=RentEase';
 
 const ApplyRent = () => {

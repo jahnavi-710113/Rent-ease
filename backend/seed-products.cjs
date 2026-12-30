@@ -1,3 +1,9 @@
+const dns = require('dns');
+dns.setServers(['1.1.1.1', '8.8.8.8']);
+if (dns.promises && dns.promises.setServers) {
+  dns.promises.setServers(['1.1.1.1', '8.8.8.8']);
+}
+
 const mongoose = require('mongoose');
 const dotenv = require('dotenv');
 const Product = require('./models/Product');
@@ -54,7 +60,7 @@ const rawProducts = [
   { name: 'LG 260L Double Door Fridge', category: 'Appliances', subCategory: 'Fridge', image: IMG.fridge, securityDeposit: 1400, tenurePricing: plans(1199, 899, 749), stock: 12 },
   { name: 'LG 6kg Semi-Automatic Washing Machine', category: 'Appliances', subCategory: 'Washing Machine', image: IMG.washer, securityDeposit: 800, tenurePricing: plans(699, 499, 392), stock: 18 },
   { name: 'Samsung 7kg Fully Automatic Washing Machine', category: 'Appliances', subCategory: 'Washing Machine', image: IMG.washer, securityDeposit: 1100, tenurePricing: plans(999, 749, 649), stock: 10 },
-  { name: 'Mi 43" 4K Smart TV', category: 'Appliances', subCategory: 'TV', image: IMG.tv, securityDeposit: 2000, tenurePricing: plans(1499, 1099, 899), stock: 8 },
+  { name: 'Mi 43-inch 4K Smart TV', category: 'Appliances', subCategory: 'TV', image: IMG.tv, securityDeposit: 2000, tenurePricing: plans(1499, 1099, 899), stock: 8 },
   { name: 'Sony 55-inch LED TV', category: 'Appliances', subCategory: 'TV', image: IMG.tv, securityDeposit: 2800, tenurePricing: plans(2199, 1699, 1399), stock: 5 },
   { name: 'Voltas 1.5 Ton Split AC', category: 'Appliances', subCategory: 'AC', image: IMG.ac, securityDeposit: 2200, tenurePricing: plans(1799, 1399, 1199), stock: 9 },
   { name: 'Daikin 1 Ton Inverter AC', category: 'Appliances', subCategory: 'AC', image: IMG.ac, securityDeposit: 2000, tenurePricing: plans(1599, 1249, 1049), stock: 8 },
