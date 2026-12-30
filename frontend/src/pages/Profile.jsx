@@ -1,4 +1,4 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 /* eslint-disable */
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API = 'http://localhost:5000';
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 const FALLBACK = 'https://placehold.co/120x120/1e40af/ffffff?text=R';
 
 const Profile = () => {
@@ -98,7 +98,7 @@ const Profile = () => {
         headers
       );
       updateUser({ name: data.name, phone: data.phone, address: data.address });
-      setMessage({ text: 'Profile updated successfully ✅', type: 'success' });
+      setMessage({ text: 'Profile updated successfully âœ…', type: 'success' });
     } catch (err) {
       setMessage({
         text: err.response?.data?.message || 'Update failed',
@@ -348,10 +348,10 @@ const Profile = () => {
                 <Wrench size={16} /> {m.issue}
               </p>
               <p className="text-sm text-slate-600 mt-1">
-                Order #{m.orderId.slice(-6)} • {m.productNames}
+                Order #{m.orderId.slice(-6)} â€¢ {m.productNames}
               </p>
               <p className="text-xs text-slate-500 mt-1">
-                Status: {m.status} • Raised {new Date(m.createdAt).toLocaleString()}
+                Status: {m.status} â€¢ Raised {new Date(m.createdAt).toLocaleString()}
               </p>
             </div>
           ))}
@@ -403,10 +403,10 @@ const OrderCard = ({ order, onMaintenance, onReturn }) => {
         </div>
         <div className="text-right">
           <p className="text-sm">
-            Monthly: <strong className="text-blue-600">₹{order.totalMonthlyRent}</strong>
+            Monthly: <strong className="text-blue-600">â‚¹{order.totalMonthlyRent}</strong>
           </p>
           <p className="text-xs text-slate-500">
-            Deposit: ₹{order.totalSecurityDeposit} (refundable)
+            Deposit: â‚¹{order.totalSecurityDeposit} (refundable)
           </p>
         </div>
       </div>
@@ -430,11 +430,11 @@ const OrderCard = ({ order, onMaintenance, onReturn }) => {
                 <span>
                   {title}{' '}
                   <span className="text-slate-400">
-                    ({it.tenureMonths} months × {it.quantity})
+                    ({it.tenureMonths} months Ã— {it.quantity})
                   </span>
                 </span>
               </div>
-              <span>₹{it.monthlyRent}/mo</span>
+              <span>â‚¹{it.monthlyRent}/mo</span>
             </div>
           );
         })}
@@ -451,10 +451,10 @@ const OrderCard = ({ order, onMaintenance, onReturn }) => {
           <p className="text-orange-700 flex items-start gap-1">
             <RotateCcw size={14} className="mt-0.5" />
             <span>
-              <strong>Return:</strong> {returnStatus} • Requested{' '}
-              {r.requestedAt ? new Date(r.requestedAt).toLocaleDateString() : ''} • Refund: ₹
+              <strong>Return:</strong> {returnStatus} â€¢ Requested{' '}
+              {r.requestedAt ? new Date(r.requestedAt).toLocaleDateString() : ''} â€¢ Refund: â‚¹
               {r.refundAmount ?? order.totalSecurityDeposit}
-              {r.note ? ' • Note: ' + r.note : ''}
+              {r.note ? ' â€¢ Note: ' + r.note : ''}
             </span>
           </p>
         )}
@@ -489,3 +489,4 @@ const OrderCard = ({ order, onMaintenance, onReturn }) => {
 };
 
 export default Profile;
+

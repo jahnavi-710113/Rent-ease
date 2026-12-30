@@ -1,4 +1,4 @@
-// @ts-nocheck
+﻿// @ts-nocheck
 /* eslint-disable */
 import { useEffect, useState } from 'react';
 import axios from 'axios';
@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 
-const API = 'http://localhost:5000';
+const API = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000';
 const FALLBACK = 'https://placehold.co/400x300/1e40af/ffffff?text=RentEase';
 
 const Admin = () => {
@@ -113,7 +113,7 @@ const Admin = () => {
         },
         headers
       );
-      setFeedback({ text: 'Product added successfully! ✅', type: 'success' });
+      setFeedback({ text: 'Product added successfully! âœ…', type: 'success' });
       setForm({
         name: '',
         category: 'Furniture',
@@ -151,9 +151,9 @@ const Admin = () => {
     let monthlyRent;
     let securityDeposit;
     if (status === 'Approved') {
-      const r = prompt('Set monthly rent for this approved item (₹):', '699');
+      const r = prompt('Set monthly rent for this approved item (â‚¹):', '699');
       if (r) monthlyRent = Number(r);
-      const d = prompt('Set refundable security deposit (₹):', '1000');
+      const d = prompt('Set refundable security deposit (â‚¹):', '1000');
       if (d) securityDeposit = Number(d);
     }
     const adminNote =
@@ -209,7 +209,7 @@ const Admin = () => {
         <StatCard label="Products" value={stats.totalProducts} />
         <StatCard label="Active Rentals" value={stats.activeRentals} />
         <StatCard label="Total Orders" value={stats.totalOrders} />
-        <StatCard label="MRR (₹)" value={stats.mrr} />
+        <StatCard label="MRR (â‚¹)" value={stats.mrr} />
       </div>
 
       {activeTab === 'applications' && (
@@ -227,7 +227,7 @@ const Admin = () => {
                     <div>
                       <h3 className="font-bold text-slate-900">{a.fullName}</h3>
                       <p className="text-xs text-slate-500">
-                        {a.email} • {a.phone}
+                        {a.email} â€¢ {a.phone}
                       </p>
                     </div>
                     <span
@@ -250,7 +250,7 @@ const Admin = () => {
                     {a.itemSpecs && <p><strong>Specs / Custom Need:</strong> {a.itemSpecs}</p>}
                     <p><strong>Occupation:</strong> {a.occupation} {a.organization ? '(' + a.organization + ')' : ''}</p>
                     <p><strong>Address:</strong> {a.address}, {a.city} - {a.pincode}</p>
-                    <p><strong>ID Proof:</strong> {a.idProofType} — {a.idProofNumber}</p>
+                    <p><strong>ID Proof:</strong> {a.idProofType} â€” {a.idProofNumber}</p>
                     {a.additionalNotes && <p><strong>Notes:</strong> {a.additionalNotes}</p>}
                   </div>
 
@@ -302,7 +302,7 @@ const Admin = () => {
                     </div>
                   ) : (
                     <p className="text-xs text-slate-600 pt-1">
-                      <strong>Admin Note:</strong> {a.adminNote || '—'}
+                      <strong>Admin Note:</strong> {a.adminNote || 'â€”'}
                     </p>
                   )}
                 </div>
@@ -351,7 +351,7 @@ const Admin = () => {
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm font-medium">Security Deposit (₹) *</label>
+                  <label className="text-sm font-medium">Security Deposit (â‚¹) *</label>
                   <input
                     type="number"
                     required
@@ -381,7 +381,7 @@ const Admin = () => {
                 />
               </div>
               <div>
-                <label className="text-sm font-medium block mb-2">Monthly Rent (₹) *</label>
+                <label className="text-sm font-medium block mb-2">Monthly Rent (â‚¹) *</label>
                 <div className="grid grid-cols-5 gap-2">
                   {[
                     ['rent3', '3 mo'],
@@ -498,7 +498,7 @@ const Admin = () => {
                 <div className="p-4">
                   <h3 className="font-bold">{p.name}</h3>
                   <p className="text-xs text-slate-500">
-                    {p.category} • Stock: {p.stock}
+                    {p.category} â€¢ Stock: {p.stock}
                   </p>
                   <button
                     onClick={() => handleDelete(p._id)}
@@ -531,7 +531,7 @@ const Admin = () => {
                 <tr key={o._id} className="border-t">
                   <td className="p-3 font-mono text-sm">#{o._id.slice(-6)}</td>
                   <td className="p-3">{o.user?.name}</td>
-                  <td className="p-3 font-semibold">₹{o.totalMonthlyRent}</td>
+                  <td className="p-3 font-semibold">â‚¹{o.totalMonthlyRent}</td>
                   <td className="p-3">{o.status}</td>
                   <td className="p-3">
                     <select
@@ -559,7 +559,7 @@ const Admin = () => {
 const StatCard = ({ label, value }) => (
   <div className="pro-card rounded-xl p-4">
     <p className="text-xs text-slate-500 font-medium">{label}</p>
-    <p className="text-2xl font-extrabold text-slate-900 mt-1">{value ?? '—'}</p>
+    <p className="text-2xl font-extrabold text-slate-900 mt-1">{value ?? 'â€”'}</p>
   </div>
 );
 
@@ -578,3 +578,4 @@ const TabBtn = ({ active, onClick, children }) => (
 );
 
 export default Admin;
+
