@@ -1,4 +1,4 @@
-const Order = require('../models/order');
+const Order = require('../models/Order');
 const User = require('../models/User');
 const Product = require('../models/Product');
 
@@ -34,3 +34,4 @@ const getDashboardStats = async (req, res) => {
 };
 
 module.exports = { getAllOrders, updateOrderStatus, getDashboardStats };
+

@@ -1,4 +1,4 @@
-﻿const Application = require('../models/Application');
+const Application = require('../models/Application');
 const Order = require('../models/Order');
 const Product = require('../models/Product');
 
@@ -129,3 +129,5 @@ module.exports = {
   updateApplicationStatus,
   bookApprovedApplication,
 };
+
+
